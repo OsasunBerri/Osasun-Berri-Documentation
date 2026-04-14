@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — Guide Utilisateur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --teal: #008790;
+    --teal-light: #00a8b3;
+    --teal-dark: #005f66;
+    --teal-muted: rgba(0,135,144,0.08);
+    --teal-border: rgba(0,135,144,0.18);
+    --crimson: #C41A1B;
+    --crimson-light: #e02020;
+    --crimson-muted: rgba(196,26,27,0.07);
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --surface-2: #f0f2f5;
+    --text-primary: #0f1923;
+    --text-secondary: #4a5568;
+    --text-muted: #8a95a3;
+    --border: #e2e6ec;
+    --sidebar-w: 280px;
+    --header-h: 64px;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(15,25,35,0.07);
+    --shadow-lg: 0 8px 32px rgba(15,25,35,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 15px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .header-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-image {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-mark::before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,0.9);
+    border-radius: 50%;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+  }
+  .logo-mark::after {
+    content: '+';
+    color: white; font-size: 14px; font-weight: 600;
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+  }
+  .logo-text {
+    font-size: 1rem; font-weight: 600;
+    color: var(--text-primary); letter-spacing: -0.02em;
+  }
+  .logo-text span { color: var(--teal); }
+
+  .header-divider { width: 1px; height: 24px; background: var(--border); }
+
+  .header-search {
+    flex: 1; max-width: 360px;
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 12px;
+    height: 36px;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    cursor: text;
+    transition: border-color 0.15s;
+  }
+  .header-search:hover { border-color: var(--teal); }
+  .header-search svg { flex-shrink: 0; }
+
+  .header-badges { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .badge-version {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; font-weight: 500;
+    background: var(--teal-muted);
+    color: var(--teal-dark);
+    border: 1px solid var(--teal-border);
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    padding: 6px;
+    color: var(--text-secondary);
+  }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    margin-top: var(--header-h);
+    min-height: calc(100vh - var(--header-h));
+  }
+
+  /* ── SIDEBAR ── */
+  aside {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    position: fixed;
+    top: var(--header-h);
+    bottom: 0;
+    left: 0;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 0 40px;
+    transition: transform 0.25s ease;
+  }
+  aside::-webkit-scrollbar { width: 4px; }
+  aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .nav-section { margin-bottom: 8px; }
+  .nav-section-label {
+    font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-muted);
+    padding: 12px 20px 6px;
+  }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 20px;
+    font-size: 0.875rem; font-weight: 400;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+    cursor: pointer;
+    position: relative;
+  }
+  .nav-item:hover {
+    background: var(--teal-muted);
+    color: var(--teal-dark);
+    border-left-color: var(--teal-border);
+  }
+  .nav-item.active {
+    background: var(--teal-muted);
+    color: var(--teal);
+    border-left-color: var(--teal);
+    font-weight: 500;
+  }
+  .nav-item .nav-icon {
+    font-size: 1rem; width: 20px; text-align: center;
+  }
+  .nav-sub {
+    padding-left: 12px;
+  }
+  .nav-sub .nav-item {
+    font-size: 0.825rem;
+    padding-top: 5px; padding-bottom: 5px;
+    color: var(--text-muted);
+  }
+  .nav-sub .nav-item:hover, .nav-sub .nav-item.active {
+    color: var(--teal);
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .content-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 48px 80px;
+  }
+
+  /* ── PAGE HERO ── */
+  .page-hero {
+    margin-bottom: 40px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--teal);
+    background: var(--teal-muted);
+    border: 1px solid var(--teal-border);
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero-tag.crimson {
+    color: var(--crimson);
+    background: var(--crimson-muted);
+    border-color: rgba(196,26,27,0.15);
+  }
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .page-hero p {
+    font-size: 1rem; color: var(--text-secondary);
+    max-width: 600px; line-height: 1.7;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--teal-muted);
+    border: 1px solid var(--teal-border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 40px;
+  }
+  .toc-title {
+    font-size: 0.75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--teal-dark); margin-bottom: 12px;
+  }
+  .toc ol { padding-left: 18px; }
+  .toc li { margin: 5px 0; }
+  .toc a {
+    color: var(--teal-dark); text-decoration: none;
+    font-size: 0.875rem; font-weight: 400;
+    transition: color 0.15s;
+  }
+  .toc a:hover { color: var(--teal); text-decoration: underline; }
+
+  /* ── SECTIONS ── */
+  .doc-section { margin-bottom: 48px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--teal);
+    color: white; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem; font-weight: 500;
+  }
+  .section-num.crimson { background: var(--crimson); }
+  h2.section-title {
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--text-primary); letter-spacing: -0.015em;
+  }
+
+  h3.subsection-title {
+    font-size: 1rem; font-weight: 600;
+    color: var(--text-primary);
+    margin: 28px 0 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h3.subsection-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 16px;
+    background: var(--teal);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  p { margin-bottom: 14px; color: var(--text-secondary); font-size: 0.9375rem; }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    display: flex; gap: 14px;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    margin: 20px 0;
+    border: 1px solid;
+    font-size: 0.875rem;
+  }
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-title { font-weight: 600; margin-bottom: 4px; }
+  .callout.info {
+    background: var(--teal-muted);
+    border-color: var(--teal-border);
+    color: var(--teal-dark);
+  }
+  .callout.warning {
+    background: rgba(196,26,27,0.05);
+    border-color: rgba(196,26,27,0.18);
+    color: #7a1010;
+  }
+  .callout.tip {
+    background: rgba(0,135,144,0.05);
+    border-color: rgba(0,135,144,0.15);
+    color: var(--teal-dark);
+  }
+
+  /* ── STEPS ── */
+  .steps { margin: 16px 0; }
+  .step {
+    display: flex; gap: 16px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 16px; top: 32px;
+    width: 1px; height: calc(100% + 4px);
+    background: var(--border);
+  }
+  .step:last-child::before { display: none; }
+  .step-num {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border: 2px solid var(--teal);
+    color: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 600;
+    background: var(--surface);
+    z-index: 1;
+  }
+  .step-body { flex: 1; padding-top: 4px; }
+  .step-title { font-weight: 500; color: var(--text-primary); margin-bottom: 4px; font-size: 0.9rem; }
+  .step-desc { color: var(--text-secondary); font-size: 0.875rem; margin: 0; }
+
+  /* ── IMAGE PLACEHOLDER ── */
+  .img-placeholder {
+    width: 100%; aspect-ratio: 16/7;
+    background: linear-gradient(135deg, var(--surface-2) 0%, #e8edf3 100%);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+    margin: 16px 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  .img-placeholder svg { opacity: 0.4; }
+
+  .doc-screenshot {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 16px 0;
+    display: block;
+  }
+  .doc-screenshot.doc-screenshot-compact {
+    width: min(320px, 100%);
+    margin: 16px auto;
+  }
+
+  /* ── OPTION TABS ── */
+  .option-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .option-tab {
+    padding: 6px 14px;
+    border-radius: 6px; border: 1px solid var(--border);
+    font-size: 0.8rem; font-weight: 500;
+    color: var(--text-secondary); cursor: pointer;
+    background: var(--surface); transition: all 0.15s;
+  }
+  .option-tab:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* ── ROLES GRID ── */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .role-card {
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .role-card:hover { border-color: var(--teal); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .role-icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .role-name { font-weight: 600; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 4px; }
+  .role-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── HOME CONTEXT ── */
+  .home-context {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 18px 0 24px;
+  }
+  .home-context-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .home-context-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .home-context-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .home-context-list li {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .home-context-list i {
+    color: var(--teal);
+    margin-top: 2px;
+  }
+  /* ── SECURITY RULES ── */
+  .security-list { list-style: none; margin: 12px 0; }
+  .security-list li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin-bottom: 6px;
+    font-size: 0.875rem; color: var(--text-secondary);
+  }
+  .security-list li::before {
+    content: '✓';
+    color: var(--teal); font-weight: 700; font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* ── FEATURE LIST ── */
+  .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+  .feature-item .fi-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .feature-item .fi-text { color: var(--text-secondary); line-height: 1.5; }
+  .feature-item .fi-text strong { color: var(--text-primary); display: block; font-size: 0.875rem; }
+
+  /* ── EXPORT CARDS ── */
+  .export-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+  .export-card {
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .export-card:hover { border-color: var(--teal); box-shadow: var(--shadow); }
+  .export-card .ec-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .export-card .ec-label { font-weight: 600; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 6px; }
+  .export-card .ec-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+  .export-card .ec-badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.68rem; font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    background: var(--surface-2); color: var(--text-muted);
+    padding: 2px 8px; border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── DIVIDER ── */
+  hr {
+    border: none; border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+
+  /* ── SCROLL TO TOP ── */
+  .scroll-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 40px; height: 40px;
+    background: var(--teal);
+    color: white; border: none; border-radius: 10px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,135,144,0.3);
+    opacity: 0; pointer-events: none;
+    transition: all 0.2s; z-index: 50;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { background: var(--teal-dark); transform: translateY(-2px); }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.78rem; color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+  .breadcrumb a { color: var(--teal); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { color: var(--border); }
+
+  /* ── PAGE NAVIGATION (BOTTOM) ── */
+  .page-nav {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .page-nav-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .page-nav-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal-dark);
+    transform: translateY(-1px);
+  }
+  .page-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+
+  /* ── ADMIN THEME OVERRIDES (CRIMSON) ── */
+  .page[id^="page-admin-"] .breadcrumb a {
+    color: var(--crimson);
+  }
+  .page[id^="page-admin-"] .toc {
+    background: var(--crimson-muted);
+    border-color: rgba(196,26,27,0.18);
+  }
+  .page[id^="page-admin-"] .toc-title,
+  .page[id^="page-admin-"] .toc a,
+  .page[id^="page-admin-"] .toc a:hover {
+    color: #7a1010;
+  }
+  .page[id^="page-admin-"] h3.subsection-title::before {
+    background: var(--crimson);
+  }
+  .page[id^="page-admin-"] .step-num {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+  .page[id^="page-admin-"] .callout.info,
+  .page[id^="page-admin-"] .callout.tip {
+    background: rgba(196,26,27,0.05);
+    border-color: rgba(196,26,27,0.18);
+    color: #7a1010;
+  }
+  .page[id^="page-admin-"] .security-list li::before {
+    color: var(--crimson);
+  }
+  .page[id^="page-admin-"] .option-tab:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+  .page[id^="page-admin-"] .page-nav-btn:hover {
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    :root { --sidebar-w: 0px; }
+    aside {
+      transform: translateX(-280px);
+      width: 280px;
+      z-index: 90;
+      box-shadow: var(--shadow-lg);
+    }
+    aside.open { transform: translateX(0); }
+    main { margin-left: 0; }
+    .content-wrap { padding: 32px 20px 60px; }
+    .menu-toggle { display: flex; }
+    .roles-grid { grid-template-columns: 1fr; }
+    .home-context { grid-template-columns: 1fr; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .header-search { display: none; }
+    .page-hero h1 { font-size: 1.7rem; }
+    .page-nav { flex-direction: column; }
+    .page-nav-btn { width: 100%; justify-content: center; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .page.active .content-wrap {
+    animation: fadeUp 0.3s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* overlay */
+  .sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(15,25,35,0.35);
+  }
+  .sidebar-overlay.open { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+  </button>
+  <a class="header-logo" href="#" onclick="showPage('home')">
+    <img class="logo-image" src="img/banniere.svg" alt="Logo de l'application">
+  </a>
+  <div class="header-divider"></div>
+  <div class="header-badges">
+    <span class="badge-version">v1.0</span>
+  </div>
+</header>
+
+<!-- SIDEBAR OVERLAY (mobile) -->
+<div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="layout">
+  <!-- SIDEBAR NAV -->
+  <aside id="sidebar">
+    <div class="nav-section">
+      <div class="nav-section-label">Introduction</div>
+      <a class="nav-item active" onclick="showPage('home')">
+        <span class="nav-icon"><i class="fas fa-home"></i></span> Vue d'ensemble
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Patient</div>
+      <a class="nav-item" onclick="showPage('user-auth')">
+        <span class="nav-icon"><i class="fas fa-lock"></i></span> Authentification
+      </a>
+      <a class="nav-item" onclick="showPage('user-map')">
+        <span class="nav-icon"><i class="fas fa-map"></i></span> Carte & Navigation
+      </a>
+      <a class="nav-item" onclick="showPage('user-events')">
+        <span class="nav-icon"><i class="fas fa-calendar"></i></span> Événements
+      </a>
+      <a class="nav-item" onclick="showPage('user-pathways')">
+        <span class="nav-icon"><i class="fas fa-route"></i></span> Parcours types
+      </a>
+      <a class="nav-item" onclick="showPage('user-profile')">
+        <span class="nav-icon"><i class="fas fa-user"></i></span> Profil utilisateur
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Professionnel de santé</div>
+      <a class="nav-item" onclick="showPage('pro-auth')">
+        <span class="nav-icon"><i class="fas fa-lock"></i></span> Authentification
+      </a>
+      <a class="nav-item" onclick="showPage('pro-pathways')">
+        <span class="nav-icon"><i class="fas fa-route"></i></span> Parcours types
+      </a>
+      <a class="nav-item" onclick="showPage('pro-events')">
+        <span class="nav-icon"><i class="fas fa-calendar"></i></span> Événements
+      </a>
+      <a class="nav-item" onclick="showPage('pro-profile')">
+        <span class="nav-icon"><i class="fas fa-user"></i></span> Profil utilisateur
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Chercheur</div>
+      <a class="nav-item" onclick="showPage('researcher')">
+        <span class="nav-icon"><i class="fas fa-flask"></i></span> Tableau de bord
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Administrateur</div>
+      <a class="nav-item" onclick="showPage('admin-auth')">
+        <span class="nav-icon"><i class="fas fa-key"></i></span> Authentification
+      </a>
+      <a class="nav-item" onclick="showPage('admin-users')">
+        <span class="nav-icon"><i class="fas fa-users"></i></span> Gestion utilisateurs
+      </a>
+      <a class="nav-item" onclick="showPage('admin-events')">
+        <span class="nav-icon"><i class="fas fa-file-export"></i></span> Export des données
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- ══════════════════════════════ HOME ══════════════════════════════ -->
+    <div class="page active" id="page-home">
+      <div class="content-wrap">
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-book"></i> Documentation</div>
+          <h1>Guide d'utilisation de la plateforme</h1>
+          <div class="home-banner-wrap">
+            <a href="https://osasunberri.alwaysdata.net" target="_blank"><img class="home-banner" src="img/banniere.svg" alt="Bannière de l'application Osasun Berri"></a>
+          </div>
+          <br>
+          <p>Bienvenue dans la documentation officielle. Retrouvez ici tous les guides pour utiliser la plateforme selon votre rôle : patient, professionnel de santé, chercheur ou administrateur.</p>
+        </div>
+
+        <div class="home-context">
+          <div class="home-context-card">
+            <h2 class="home-context-title"><i class="fas fa-circle-info"></i> Contexte de l'application</h2>
+            <ul class="home-context-list">
+              <li><i class="fas fa-heart-pulse"></i><span>La plateforme aide les usagers à trouver des parcours de soins, des événements santé et des informations utiles selon leur profil.</span></li>
+              <li><i class="fas fa-user-doctor"></i><span>Les professionnels de santé peuvent créer des parcours types et suivre des informations pratiques liées à leur activité.</span></li>
+              <li><i class="fas fa-flask"></i><span>Les chercheurs disposent d'un tableau de bord pour analyser des tendances globales et exporter des données.</span></li>
+              <li><i class="fas fa-shield-halved"></i><span>Les administrateurs gèrent les comptes, la modération et la validation de contenus pour garantir la qualité de la plateforme.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roles-grid">
+          <div class="role-card" onclick="showPage('user-auth')" style="cursor:pointer">
+            <div class="role-icon"><i class="fas fa-user"></i></div>
+            <div class="role-name">Patient</div>
+            <div class="role-desc">Carte, profil, rendez-vous, événements et pathologies.</div>
+          </div>
+          <div class="role-card" onclick="showPage('pro-auth')" style="cursor:pointer">
+            <div class="role-icon"><i class="fas fa-stethoscope"></i></div>
+            <div class="role-name">Professionnel de santé</div>
+            <div class="role-desc">Authentification, parcours types, événements et profil utilisateur.</div>
+          </div>
+          <div class="role-card" onclick="showPage('researcher')" style="cursor:pointer">
+            <div class="role-icon"><i class="fas fa-flask"></i></div>
+            <div class="role-name">Chercheur</div>
+            <div class="role-desc">Tableau de bord analytique, heatmap et exports CSV.</div>
+          </div>
+          <div class="role-card" onclick="showPage('admin-auth')" style="cursor:pointer">
+            <div class="role-icon"><i class="fas fa-shield"></i></div>
+            <div class="role-name">Administrateur</div>
+            <div class="role-desc">Gestion des comptes, validation et modération.</div>
+          </div>
+        </div>
+
+        <div class="callout info" style="margin-top:32px">
+          <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+          <div class="callout-body">
+            <div class="callout-title">À propos de cette documentation</div>
+            Naviguez via le menu à gauche pour accéder à n'importe quelle section. Les captures d'écran seront ajoutées progressivement aux emplacements indiqués.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ USER AUTH ══════════════════════════════ -->
+    <div class="page" id="page-user-auth">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Patient <span>/</span> Authentification
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-user"></i> Patient</div>
+          <h1>Authentification</h1>
+          <p>Création de compte et connexion à la plateforme pour les utilisateurs.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#u-signup">Création de compte</a></li>
+            <li><a href="#u-login">Connexion</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="u-signup">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Création de compte</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Accéder à la page d'authentification</div>
+                <p class="step-desc">Cliquez sur le bouton <strong>Inscription/Connexion</strong> situé en haut à gauche de la page.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Choisir la création de compte</div>
+                <p class="step-desc">Cliquez sur le lien <strong>Créer un compte</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Remplir le formulaire</div>
+                <p class="step-desc">Complétez tous les champs marqués d'une <strong>*</strong> (obligatoires) et renseignez vos informations personnelles.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">Valider</div>
+                <p class="step-desc">Cliquez sur le bouton de validation. Vous serez redirigé vers votre page de profil.</p>
+              </div>
+            </div>
+          </div>
+          <img class="doc-screenshot" src="img/patient_page_inscription.png" alt="Capture d'écran — Formulaire d'inscription">
+
+          <h3 class="subsection-title">Règles de sécurité du mot de passe</h3>
+          <ul class="security-list">
+            <li>12 caractères minimum</li>
+            <li>Au moins 1 lettre majuscule</li>
+            <li>Au moins 1 lettre minuscule</li>
+            <li>Au moins 1 chiffre</li>
+            <li>Au moins 1 caractère spécial</li>
+          </ul>
+          <div class="callout info">
+            <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+            <div class="callout-body">Pour plus d'informations sur la politique de confidentialité, consultez le lien disponible sur le site dans la page 'À propos'.</div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="u-login">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Connexion</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Accéder à la page</div>
+                <p class="step-desc">Cliquez sur le bouton <strong>Inscription/Connexion</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Entrer vos identifiants</div>
+                <p class="step-desc">Saisissez votre identifiant et votre mot de passe.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Valider</div>
+                <p class="step-desc">Cliquez sur <strong>Connexion</strong>. Si les informations sont correctes, vous serez redirigé vers votre profil.</p>
+              </div>
+            </div>
+          </div>
+          <div class="callout tip">
+            <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+            <div class="callout-body">Si vous avez oublié votre mot de passe, utilisez la fonctionnalité <strong>Mot de passe oublié</strong> sur la page de connexion.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ USER MAP ══════════════════════════════ -->
+    <div class="page" id="page-user-map">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Patient <span>/</span> Carte & Navigation
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-map"></i> Patient</div>
+          <h1>Carte & Navigation</h1>
+          <p>Découvrez et filtrez les professionnels de santé et événements sur la carte interactive.</p>
+        </div>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Accéder à la carte</h2>
+          </div>
+          <p>Depuis n'importe quelle page, accédez à la carte interactive de deux façons :</p>
+          <ul class="security-list">
+            <li>Cliquez sur le <strong>logo</strong> de l'application</li>
+            <li>Ou cliquez sur le bouton <strong>Accueil</strong> dans le menu</li>
+          </ul>
+          <img class="doc-screenshot" src="img/patient_page_carte.png" alt="Capture d'écran — Page carte principale">
+        </div>
+
+        <hr>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Rechercher & Filtrer</h2>
+          </div>
+          <h3 class="subsection-title">Recherche</h3>
+          <p>Utilisez la barre de recherche pour trouver un professionnel par nom, spécialité ou mot-clé.</p>
+
+          <h3 class="subsection-title">Filtrer les résultats</h3>
+          <p>Affinez votre recherche à l'aide des filtres disponibles : localisation (zone géographique) et autres critères selon l'application.</p>
+
+          <img class="doc-screenshot" src="img/patient_page_carte_filtres.png" alt="Capture d'écran — Filtres de recherche sur la carte">
+        </div>
+
+        <hr>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Voir les détails</h2>
+          </div>
+          <h3 class="subsection-title"><i class="fas fa-stethoscope"></i> Acteurs de santé</h3>
+          <p>Cliquez sur un acteur sur la carte pour afficher ses informations détaillées. Vous pouvez ensuite prendre un rendez-vous privé via le formulaire disponible.</p>
+          <div class="callout info">
+            <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+            <div class="callout-body">Après validation du rendez-vous, vous serez redirigé vers votre profil où vous retrouverez tous vos rendez-vous.</div>
+          </div>
+          <img class="doc-screenshot" src="img/patient_detail_professionnel.png" alt="Capture d'écran — Fiche détail professionnel">
+
+          <h3 class="subsection-title"><i class="fas fa-calendar"></i> Événements</h3>
+          <p>Cliquez sur un événement pour consulter ses informations complètes, puis cliquez sur <strong>S'inscrire</strong> pour participer.</p>
+          <img class="doc-screenshot" src="img/patient_detail_evenement.png" alt="Capture d'écran — Fiche détail évènement">
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ USER EVENTS ══════════════════════════════ -->
+    <div class="page" id="page-user-events">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Patient <span>/</span> Événements
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-calendar"></i> Patient</div>
+          <h1>Événements</h1>
+          <p>Consultez, recherchez et inscrivez-vous aux événements depuis le menu latéral.</p>
+        </div>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Accéder à la liste</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Ouvrir le menu latéral</div>
+                <p class="step-desc">Cliquez sur l'icône de menu latéral de l'application.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Cliquer sur "Événements"</div>
+                <p class="step-desc">Accédez à la liste complète de tous les événements disponibles.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Rechercher, filtrer et s'inscrire</h2>
+          </div>
+          <p>Depuis la page événements, utilisez la barre de recherche ou les filtres (localisation, type d'événement…) pour affiner la liste.</p>
+          <p>Cliquez sur un événement pour accéder à ses détails, puis sur <strong>S'inscrire</strong> pour participer.</p>
+          <img class="doc-screenshot" src="img/patient_page_evenements.png" alt="Capture d'écran — Liste des événements">
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ USER PATHWAYS ══════════════════════════════ -->
+    <div class="page" id="page-user-pathways">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Patient <span>/</span> Parcours types
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-route"></i> Patient</div>
+          <h1>Parcours types</h1>
+          <p>Cette section vous aide à consulter vos parcours de santé et à comprendre les recommandations associées à votre suivi.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#utp-access">Accéder aux parcours types</a></li>
+            <li><a href="#utp-list">Lire la liste des parcours</a></li>
+            <li><a href="#utp-detail">Consulter le détail d'un parcours</a></li>
+            <li><a href="#utp-actions">Actions selon le rôle</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="utp-access">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Accéder aux parcours types</h2>
+          </div>
+          <p>Depuis le menu latéral, cliquez sur <strong>Parcours types</strong>. Vous arrivez sur la liste de vos parcours disponibles.</p>
+          <div class="callout info">
+            <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+            <div class="callout-body">Si aucun parcours n'est encore disponible, un message vous l'indique directement sur la page.</div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="utp-list">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Lire la liste des parcours</h2>
+          </div>
+          <p>Chaque parcours est présenté sous forme de carte. Vous pouvez y retrouver :</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-notes-medical"></i></span><div class="fi-text"><strong>Pathologie</strong>Le nom de la pathologie concernée.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-layer-group"></i></span><div class="fi-text"><strong>Stade</strong>Le niveau de suivi associé.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-calendar-day"></i></span><div class="fi-text"><strong>Date</strong>La date de création du parcours.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-eye"></i></span><div class="fi-text"><strong>Voir</strong>Le bouton pour ouvrir le détail du parcours.</div></div>
+          </div>
+        </div>
+
+        <img class="doc-screenshot" src="img/patient_page_parcours_type.png" alt="Capture d'écran — Liste des parcours types">
+
+        <hr>
+
+        <div class="doc-section" id="utp-detail">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Consulter le détail d'un parcours</h2>
+          </div>
+          <p>En ouvrant un parcours, vous accédez à ses recommandations détaillées pour votre suivi.</p>
+          <ul class="security-list">
+            <li>Type de recommandation</li>
+            <li>Fréquence (x/semaine)</li>
+            <li>Durée (minutes)</li>
+          </ul>
+          <p>Ces informations vous aident à suivre les actions conseillées au bon rythme.</p>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="utp-actions">
+          <div class="section-header">
+            <div class="section-num">4</div>
+            <h2 class="section-title">Ce que vous pouvez faire</h2>
+          </div>
+          <p>Depuis cette section, vous pouvez :</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-list"></i></span><div class="fi-text"><strong>Consulter</strong>Voir la liste de vos parcours types.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-eye"></i></span><div class="fi-text"><strong>Ouvrir</strong>Accéder au détail d'un parcours.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-calendar-check"></i></span><div class="fi-text"><strong>Suivre</strong>Appliquer les recommandations dans votre quotidien.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ USER PROFILE ══════════════════════════════ -->
+    <div class="page" id="page-user-profile">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Patient <span>/</span> Profil
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-user"></i> Patient</div>
+          <h1>Profil patient</h1>
+          <p>Gérez vos informations personnelles, pathologies, rendez-vous et paramètres de compte.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#up-patho">Pathologie</a></li>
+            <li><a href="#up-parcours">Mon parcours de santé</a></li>
+            <li><a href="#up-rdv">Mes rendez-vous</a></li>
+            <li><a href="#up-params">Paramètres du compte</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="up-patho">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Pathologie</h2>
+          </div>
+          <p>Cet onglet vous permet de gérer vos pathologies.</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-plus"></i></span><div class="fi-text"><strong>Ajouter</strong>Recherchez une pathologie existante ou créez-en une nouvelle.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-pen"></i></span><div class="fi-text"><strong>Modifier</strong>Mettez à jour les informations d'une pathologie existante.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-trash"></i></span><div class="fi-text"><strong>Supprimer</strong>Retirez une pathologie de votre profil.</div></div>
+          </div>
+          <img class="doc-screenshot" src="img/patient_page_compte.png" alt="Capture d'écran — Page profil patient">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="up-parcours">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Mon parcours de santé</h2>
+          </div>
+          <p>Retrouvez dans cet onglet l'historique de vos rendez-vous et de vos participations aux différents événements.</p>
+          <img class="doc-screenshot" src="img/patient_page__compte_parcours.png" alt="Capture d'écran — Mon parcours de santé">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="up-rdv">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Mes rendez-vous</h2>
+          </div>
+          <p>Cet onglet affiche vos rendez-vous privés avec un praticien.</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-eye"></i></span><div class="fi-text"><strong>Consulter</strong>Voir le détail d'un rendez-vous.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-pen"></i></span><div class="fi-text"><strong>Modifier</strong>Changer la date ou les informations.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-trash"></i></span><div class="fi-text"><strong>Supprimer</strong>Annuler un rendez-vous.</div></div>
+          </div>
+          <div class="callout info">
+            <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+            <div class="callout-body">Pour <strong>ajouter</strong> un rendez-vous, vous devez passer par la carte de l'application.</div>
+          </div>
+          <img class="doc-screenshot" src="img/patient_page_compte_rendez_vous.png" alt="Capture d'écran — Mes rendez-vous">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="up-params">
+          <div class="section-header">
+            <div class="section-num">4</div>
+            <h2 class="section-title">Paramètres du compte</h2>
+          </div>
+          <p>Modifiez vos informations personnelles et gérez vos données.</p>
+          <h3 class="subsection-title"><i class="fas fa-lock"></i> Données personnelles (RGPD)</h3>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-download"></i></span><div class="fi-text"><strong>Télécharger</strong>Exportez les données stockées par l'application.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-xmark"></i></span><div class="fi-text"><strong>Supprimer le compte</strong>Suppression définitive de toutes vos données.</div></div>
+          </div>
+          <div class="callout warning">
+            <span class="callout-icon"><i class="fas fa-exclamation-triangle"></i></span>
+            <div class="callout-body"><div class="callout-title">Attention</div>La suppression du compte entraîne la <strong>suppression définitive et irréversible</strong> de toutes vos données.</div>
+          </div>
+          <img class="doc-screenshot" src="img/patient_page_compte_parametres.png" alt="Capture d'écran — Paramètres du compte">
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ PROFESSIONAL AUTH ══════════════════════════════ -->
+    <div class="page" id="page-pro-auth">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Professionnel de santé <span>/</span> Authentification
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-stethoscope"></i> Professionnel de santé</div>
+          <h1>Authentification</h1>
+          <p>Création de compte et connexion à l'espace professionnel pour accéder aux outils de suivi.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#p-signup">Création de compte</a></li>
+            <li><a href="#p-login">Connexion</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="p-signup">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Création de compte</h2>
+          </div>
+          <p>La création d'un compte professionnel se fait depuis la page d'inscription commune, en activant l'option <strong>Je suis un professionnel de santé</strong>.</p>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Accéder à la page d'inscription</div>
+                <p class="step-desc">Cliquez sur le bouton <strong>Inscription/Connexion</strong> dans l'en-tête, puis choisissez <strong>Créer un compte</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Renseigner les informations de compte</div>
+                <p class="step-desc">Saisissez votre <strong>nom d'utilisateur</strong>, votre <strong>email</strong>, votre <strong>mot de passe</strong> et sa <strong>confirmation</strong>, puis cochez <strong>Je suis un professionnel de santé</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Compléter votre profil</div>
+                <p class="step-desc">Renseignez votre <strong>code postal</strong>, votre <strong>ville</strong>, et ajoutez si besoin votre <strong>numéro de téléphone</strong> ainsi qu'une <strong>photo de profil</strong>.</p>
+              </div>
+            </div>
+            <img class="doc-screenshot" src="img/pro_page_inscription_coordonnees.png" alt="Capture d'écran — Formulaire d'inscription professionnel de santé">
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">Choisir votre spécialité (obligatoire)</div>
+                <p class="step-desc">Sélectionnez au moins une <strong>spécialité</strong>. Si votre spécialité n'existe pas, utilisez le bouton <strong>Nouvelle spécialité</strong> pour l'ajouter.</p>
+              </div>
+            </div>
+            <img class="doc-screenshot" src="img/pro_page_inscription_specialites.png" alt="Capture d'écran — Formulaire d'inscription professionnel de santé (spécialités)">
+            <div class="step">
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <div class="step-title">Associer un établissement (optionnel)</div>
+                <p class="step-desc">Vous pouvez sélectionner un ou plusieurs <strong>établissements</strong> existants. Si nécessaire, utilisez le bouton <strong>Nouvel établissement</strong> pour en créer un.</p>
+              </div>
+            </div>
+            <img class="doc-screenshot" src="img/pro_page_inscription_etablissements.png" alt="Capture d'écran — Formulaire d'inscription professionnel de santé (établissements)">
+            <div class="step">
+              <div class="step-num">6</div>
+              <div class="step-body">
+                <div class="step-title">Valider l'inscription</div>
+                <p class="step-desc">Cliquez sur <strong>Inscription</strong> pour créer votre compte.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="subsection-title">Règles de sécurité du mot de passe</h3>
+          <ul class="security-list">
+            <li>12 caractères minimum</li>
+            <li>Au moins 1 lettre majuscule</li>
+            <li>Au moins 1 lettre minuscule</li>
+            <li>Au moins 1 chiffre</li>
+            <li>Au moins 1 caractère spécial</li>
+          </ul>
+
+          <div class="callout warning">
+            <span class="callout-icon"><i class="fas fa-hourglass-half"></i></span>
+            <div class="callout-body">
+              <div class="callout-title">Validation du compte</div>
+              Après inscription, votre compte professionnel est en <strong>attente de validation</strong>. Tant qu'il n'est pas accepté, un message s'affiche et <strong>aucune action</strong> n'est possible dans l'application.
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="p-login">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Connexion</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Accéder à la page de connexion</div>
+                <p class="step-desc">Cliquez sur le bouton <strong>Inscription/Connexion</strong> dans l'en-tête, puis allez sur l'onglet <strong>Connexion</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Entrer vos identifiants</div>
+                <p class="step-desc">Saisissez votre <strong>email</strong> et votre <strong>mot de passe</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Valider</div>
+                <p class="step-desc">Cliquez sur <strong>Connexion</strong>. Si les informations sont correctes, vous êtes redirigé vers votre compte.</p>
+              </div>
+            </div>
+          </div>
+          <div class="callout tip">
+            <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+            <div class="callout-body">En cas d'oubli, utilisez <strong>Mot de passe oublié</strong> depuis la page de connexion.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ PROFESSIONAL PATHWAYS ══════════════════════════════ -->
+    <div class="page" id="page-pro-pathways">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Professionnel de santé <span>/</span> Parcours types
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-route"></i> Professionnel de santé</div>
+          <h1>Parcours types</h1>
+          <p>Consultez, créez et gérez des parcours types (recommandations) associés à une pathologie.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#ptp-access">Accéder aux parcours types</a></li>
+            <li><a href="#ptp-list">Lire la liste des parcours</a></li>
+            <li><a href="#ptp-detail">Consulter le détail d'un parcours</a></li>
+            <li><a href="#ptp-create">Créer un parcours type</a></li>
+            <li><a href="#ptp-manage">Modifier ou supprimer un parcours</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="ptp-access">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Accéder aux parcours types</h2>
+          </div>
+          <p>Depuis le menu latéral, cliquez sur <strong>Parcours types</strong>. Vous arrivez sur la liste des parcours disponibles.</p>
+          <div class="callout info">
+            <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+            <div class="callout-body">Si aucun parcours n'est disponible, un message vous l'indique directement sur la page.</div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="ptp-list">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Lire la liste des parcours</h2>
+          </div>
+          <p>Chaque parcours est présenté sous forme de carte. Vous y retrouvez :</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-notes-medical"></i></span><div class="fi-text"><strong>Pathologie</strong>Le nom de la pathologie concernée.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-layer-group"></i></span><div class="fi-text"><strong>Stade</strong>Le stade associé à la pathologie.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-calendar-day"></i></span><div class="fi-text"><strong>Date</strong>La date de création du parcours.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-eye"></i></span><div class="fi-text"><strong>Voir</strong>Ouvrir le détail du parcours.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-pen"></i></span><div class="fi-text"><strong>Modifier</strong>Accéder à l'édition (professionnel uniquement).</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-trash"></i></span><div class="fi-text"><strong>Supprimer</strong>Supprimer (professionnel uniquement).</div></div>
+          </div>
+
+          <div class="callout tip">
+            <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+            <div class="callout-body">Vous pouvez consulter tous les parcours, mais vous ne pouvez <strong>modifier/supprimer</strong> que ceux que vous avez <strong>créés</strong>.</div>
+          </div>
+
+          <img class="doc-screenshot" src="img/pro_page_parcours_type.png" alt="Capture d'écran — Liste des parcours types">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="ptp-detail">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Consulter le détail d'un parcours</h2>
+          </div>
+          <p>Cliquez sur l'icône <strong>Voir</strong> pour ouvrir un parcours et afficher ses recommandations.</p>
+          <p>Chaque recommandation comporte :</p>
+          <ul class="security-list">
+            <li>Type de recommandation</li>
+            <li>Fréquence (x/semaine)</li>
+            <li>Durée (minutes)</li>
+          </ul>
+          <p>Ces informations permettent de suivre des actions conseillées au bon rythme.</p>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="ptp-create">
+          <div class="section-header">
+            <div class="section-num">4</div>
+            <h2 class="section-title">Créer un parcours type</h2>
+          </div>
+          <p>En tant que professionnel de santé, vous pouvez créer un nouveau parcours type en cliquant sur <strong>Nouveau parcours type</strong> depuis la page de liste.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Sélectionner une pathologie</div>
+                <p class="step-desc">Choisissez la <strong>pathologie</strong> (et son <strong>stade</strong>) à laquelle associer le parcours.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Ajouter des recommandations (obligatoire)</div>
+                <p class="step-desc">Ajoutez au moins une recommandation en renseignant un <strong>type</strong>, une <strong>fréquence</strong> et une <strong>durée</strong> (en minutes), puis cliquez sur <strong>Ajouter</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Créer le parcours</div>
+                <p class="step-desc">Cliquez sur <strong>Créer</strong> pour enregistrer le parcours type.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout info">
+            <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+            <div class="callout-body">Un parcours type est associé à votre compte : il est créé sous votre identité professionnelle.</div>
+          </div>
+
+          <div class="callout warning">
+            <span class="callout-icon"><i class="fas fa-hourglass-half"></i></span>
+            <div class="callout-body">Si votre compte est <strong>en attente de validation</strong>, l'application bloque les actions : vous ne pourrez pas créer ni modifier de parcours tant que votre compte n'a pas été accepté.</div>
+          </div>
+
+          <img class="doc-screenshot" src="img/pro_page_parcours_type_creation.png" alt="Capture d'écran — Création d'un parcours type">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="ptp-manage">
+          <div class="section-header">
+            <div class="section-num">5</div>
+            <h2 class="section-title">Modifier ou supprimer un parcours</h2>
+          </div>
+          <p>Vous pouvez gérer les parcours que vous avez créés, depuis la liste ou le détail.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Modifier</div>
+                <p class="step-desc">Cliquez sur <strong>Modifier</strong> pour changer la pathologie associée ou mettre à jour les recommandations (type, fréquence, durée).</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Supprimer</div>
+                <p class="step-desc">Cliquez sur <strong>Supprimer</strong>, puis confirmez dans la fenêtre de confirmation.</p>
+              </div>
+            </div>
+          </div>
+          <div class="callout tip">
+            <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+            <div class="callout-body">Si vous tentez de modifier/supprimer un parcours qui n'est pas le vôtre, l'action est refusée.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ PROFESSIONAL EVENTS ══════════════════════════════ -->
+    <div class="page" id="page-pro-events">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Professionnel de santé <span>/</span> Événements
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-calendar"></i> Professionnel de santé</div>
+          <h1>Événements</h1>
+          <p>Consultez les événements publics à venir, créez vos propres événements et gérez ceux dont vous êtes responsable.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#pev-access">Accéder aux événements</a></li>
+            <li><a href="#pev-search">Rechercher et filtrer</a></li>
+            <li><a href="#pev-detail">Consulter le détail</a></li>
+            <li><a href="#pev-create">Créer un événement</a></li>
+            <li><a href="#pev-manage">Modifier ou supprimer vos événements</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="pev-access">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Accéder aux événements</h2>
+          </div>
+          <p>Depuis le menu latéral, cliquez sur <strong>Événements</strong> pour ouvrir la liste des événements.</p>
+          <div class="callout info">
+            <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+            <div class="callout-body">La liste affiche les <strong>événements publics</strong> et <strong>à venir</strong> (les événements passés ne sont plus affichés).</div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pev-search">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Rechercher et filtrer</h2>
+          </div>
+          <p>Utilisez la <strong>barre de recherche</strong> et les <strong>filtres</strong> pour affiner la liste.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Rechercher un événement</div>
+                <p class="step-desc">Saisissez un mot-clé (nom ou description) dans la recherche.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Appliquer des filtres</div>
+                <p class="step-desc">Utilisez la barre de filtres pour cibler les événements (ex. catégorie / critères proposés).</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Afficher uniquement vos événements</div>
+                <p class="step-desc">Cliquez sur <strong>Mes événements</strong> pour ne voir que ceux que vous avez créés.</p>
+              </div>
+            </div>
+          </div>
+
+          <img class="doc-screenshot" src="img/pro_page_evenements_mes_evt.png" alt="Capture d'écran — Recherche et filtres sur la liste des événements">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pev-detail">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Consulter le détail</h2>
+          </div>
+          <p>Depuis une carte événement, cliquez sur l'icône <strong>Voir</strong> pour accéder à la fiche détaillée (dates, description, capacité restante, visuel).</p>
+          <div class="callout tip">
+            <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+            <div class="callout-body">L'inscription/désinscription à un événement est une action <strong>réservée aux patients</strong>.</div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pev-create">
+          <div class="section-header">
+            <div class="section-num">4</div>
+            <h2 class="section-title">Créer un événement</h2>
+          </div>
+          <p>Cliquez sur <strong>Créer un événement</strong> depuis la page Événements.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Renseigner les informations principales</div>
+                <p class="step-desc">Saisissez un <strong>nom</strong>, une <strong>description</strong>, une <strong>date de début</strong> et une <strong>date de fin</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Définir l'organisateur</div>
+                <p class="step-desc">Par défaut, l'organisateur reprend vos coordonnées. Si nécessaire, cochez <strong>Je ne suis pas l'organisateur</strong> pour renseigner <strong>nom</strong>, <strong>email</strong> et <strong>téléphone</strong> du responsable.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Définir le lieu</div>
+                <p class="step-desc">Choisissez d'utiliser l'emplacement d'un <strong>établissement</strong> (obligatoire si l'option est cochée) ou renseignez une <strong>adresse</strong> précise.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">Choisir le type d'événement et la capacité</div>
+                <p class="step-desc">Sélectionnez un <strong>type d'événement</strong>. Vous pouvez limiter le nombre de places (capacité) ou laisser l'événement en places illimitées.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <div class="step-title">Ajouter une image (optionnel) et publier</div>
+                <p class="step-desc">Ajoutez une image si besoin, puis cliquez sur <strong>Créer</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout warning">
+            <span class="callout-icon"><i class="fas fa-hourglass-half"></i></span>
+            <div class="callout-body">Si votre compte est <strong>en attente de validation</strong>, l'application bloque les actions : vous ne pourrez pas créer, modifier ou supprimer d'événements tant que votre compte n'a pas été accepté.</div>
+          </div>
+
+          <img class="doc-screenshot" src="img/pro_page_evenement_creation.png" alt="Capture d'écran — Création d'un événement">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pev-manage">
+          <div class="section-header">
+            <div class="section-num">5</div>
+            <h2 class="section-title">Modifier ou supprimer vos événements</h2>
+          </div>
+          <p>Depuis la liste, vous pouvez cliquer sur <strong>Modifier</strong> ou <strong>Supprimer</strong> pour gérer un événement.</p>
+          <div class="callout tip">
+            <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+            <div class="callout-body">Vous ne pouvez modifier/supprimer que les événements dont vous êtes <strong>le créateur</strong>. Les boutons sont désactivés si l'événement ne vous appartient pas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ PROFESSIONAL PROFILE ══════════════════════════════ -->
+    <div class="page" id="page-pro-profile">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Professionnel de santé <span>/</span> Profil utilisateur
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-user-doctor"></i> Professionnel de santé</div>
+          <h1>Profil utilisateur</h1>
+          <p>Gérez votre photo de profil, vos spécialités, vos établissements et vos paramètres de compte.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#pp-access">Accéder à Mon compte</a></li>
+            <li><a href="#pp-photo">Mettre à jour la photo</a></li>
+            <li><a href="#pp-specialities">Onglet — Mes spécialités</a></li>
+            <li><a href="#pp-establishments">Onglet — Mes établissements</a></li>
+            <li><a href="#pp-events">Onglet — Mes événements</a></li>
+            <li><a href="#pp-settings">Onglet — Paramètres du compte (RGPD)</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="pp-access">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Accéder à Mon compte</h2>
+          </div>
+          <p>La gestion de votre profil professionnel se fait sur la page <strong>Mon compte</strong> (URL <strong>/account</strong>).</p>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Se connecter</div>
+                <p class="step-desc">Connectez-vous à votre espace professionnel.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Ouvrir Mon compte</div>
+                <p class="step-desc">Cliquez sur votre <strong>nom d'utilisateur</strong> (dans l'en-tête ou le menu) pour accéder à <strong>Mon compte</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Naviguer par onglets</div>
+                <p class="step-desc">Sur la page, utilisez les onglets <strong>Mes spécialités</strong>, <strong>Mes établissements</strong>, <strong>Mes événements</strong> et <strong>Paramètres du compte</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout warning">
+            <span class="callout-icon"><i class="fas fa-hourglass-half"></i></span>
+            <div class="callout-body">
+              <div class="callout-title">Compte en attente de validation</div>
+              Si votre compte professionnel est <strong>en attente de validation</strong>, l'application bloque les actions : vous ne pourrez pas ajouter/modifier/supprimer tant que votre compte n'a pas été accepté.
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pp-photo">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Mettre à jour la photo</h2>
+          </div>
+          <p>Votre photo est affichée en haut de la page <strong>Mon compte</strong>. Vous pouvez la modifier à tout moment.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Lancer la modification</div>
+                <p class="step-desc">Cliquez sur le bouton <strong>Modifier</strong> dans le bloc <strong>Photo</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Choisir un fichier image</div>
+                <p class="step-desc">Sélectionnez une image depuis votre ordinateur : elle est téléversée puis enregistrée sur votre profil.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pp-specialities">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Onglet — Mes spécialités</h2>
+          </div>
+          <p>Dans l'onglet <strong>Mes spécialités</strong>, vous gérez les spécialités associées à votre profil professionnel.</p>
+
+          <img class="doc-screenshot" src="img/pro_page_compte_specialites.png" alt="Capture d'écran — Onglet Mes spécialités">
+
+          <h3 class="subsection-title">Ajouter une spécialité</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Ouvrir l'ajout</div>
+                <p class="step-desc">Cliquez sur <strong>Ajouter une spécialité</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Rechercher ou créer</div>
+                <p class="step-desc">Saisissez un nom dans <strong>Rechercher une spécialité</strong> : l'application propose des suggestions. Si aucune correspondance exacte n'est trouvée, la spécialité sera <strong>créée</strong> puis associée à votre profil.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="subsection-title">Modifier ou retirer une spécialité</h3>
+          <ul class="security-list">
+            <li>Utilisez <strong>Modifier</strong> pour remplacer le nom par une autre spécialité (ou en créer une nouvelle).</li>
+            <li>Utilisez <strong>Supprimer</strong> pour retirer la spécialité de votre profil.</li>
+          </ul>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pp-establishments">
+          <div class="section-header">
+            <div class="section-num">4</div>
+            <h2 class="section-title">Onglet — Mes établissements</h2>
+          </div>
+          <p>Dans l'onglet <strong>Mes établissements</strong>, vous associez votre compte à un ou plusieurs établissements.</p>
+
+          <img class="doc-screenshot" src="img/pro_page_compte_etablissements.png" alt="Capture d'écran — Onglet Mes établissements">
+
+          <h3 class="subsection-title">Associer un établissement existant</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Ouvrir l'ajout</div>
+                <p class="step-desc">Cliquez sur <strong>Ajouter un établissement</strong>.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Rechercher dans le référentiel</div>
+                <p class="step-desc">Dans la recherche (<strong>Nom, adresse, ville...</strong>), sélectionnez une suggestion : l'établissement sera <strong>associé</strong> à votre compte.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="subsection-title">Créer un nouvel établissement</h3>
+          <p>Si aucun établissement ne correspond, utilisez <strong>Nouveau</strong> pour en créer un. Les champs <strong>Nom</strong>, <strong>Adresse</strong>, <strong>Ville</strong> et <strong>Pays</strong> sont obligatoires (description optionnelle).</p>
+
+          <h3 class="subsection-title">Retirer un établissement</h3>
+          <p>Le bouton <strong>Supprimer</strong> retire uniquement le <strong>lien</strong> entre votre compte et l'établissement.</p>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="pp-events">
+          <div class="section-header">
+            <div class="section-num">5</div>
+            <h2 class="section-title">Onglet — Mes événements</h2>
+          </div>
+          <p>Dans l'onglet <strong>Mes événements</strong>, vous retrouvez les événements <strong>que vous avez créés</strong> ainsi que des <strong>statistiques de participation</strong>.</p>
+          <ul class="security-list">
+            <li>Chaque événement propose les actions <strong>Voir</strong>, <strong>Modifier</strong> et <strong>Supprimer</strong>.</li>
+            <li>Les actions ouvrent la page détail d'un événement, sa page d'édition, ou demandent une confirmation avant suppression.</li>
+          </ul>
+        </div>
+
+        <img class="doc-screenshot" src="img/pro_page_compte_evenements.png" alt="Capture d'écran — Onglet Mes événements">
+
+        <hr>
+
+        <div class="doc-section" id="pp-settings">
+          <div class="section-header">
+            <div class="section-num">6</div>
+            <h2 class="section-title">Onglet — Paramètres du compte (RGPD)</h2>
+          </div>
+          <p>Dans l'onglet <strong>Paramètres du compte</strong>, vous pouvez modifier vos informations et gérer vos données personnelles (RGPD).</p>
+
+          <img class="doc-screenshot" src="img/pro_page_compte_parametres.png" alt="Capture d'écran — Onglet Paramètres du compte">
+
+          <h3 class="subsection-title">Mettre à jour vos informations</h3>
+          <ul class="security-list">
+            <li><strong>Nom d'utilisateur</strong> et <strong>Email</strong> sont obligatoires.</li>
+            <li><strong>Numéro de téléphone</strong>, <strong>Ville</strong> et <strong>Code postal</strong> sont optionnels.</li>
+            <li>Validez avec <strong>Enregistrer les modifications</strong>.</li>
+          </ul>
+
+          <h3 class="subsection-title">Exporter vos données (RGPD)</h3>
+          <p>Dans la section <strong>Mes données personnelles (RGPD)</strong>, cliquez sur <strong>Télécharger mes données</strong> pour récupérer un fichier JSON.</p>
+
+          <h3 class="subsection-title">Supprimer votre compte</h3>
+          <p>Vous pouvez cliquer sur <strong>Supprimer mon compte</strong>. Une confirmation s'affiche : la suppression est <strong>définitive et irréversible</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ RESEARCHER ══════════════════════════════ -->
+    <div class="page" id="page-researcher">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Chercheur <span>/</span> Tableau de bord
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag"><i class="fas fa-flask"></i> Chercheur</div>
+          <h1>Tableau de bord chercheur</h1>
+          <p>Visualisez les données de santé du territoire, suivez les tendances et exportez pour vos analyses.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#r-access">Accès au tableau de bord</a></li>
+            <li><a href="#r-heatmap"> Heatmap</a></li>
+            <li><a href="#r-graphs">Utilisateurs par mois</a></li>
+            <li><a href="#r-patho">Top pathologies</a></li>
+            <li><a href="#r-export">Export des données</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="r-access">
+          <div class="section-header">
+            <div class="section-num">1</div>
+            <h2 class="section-title">Accès au tableau de bord</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Se connecter</div>
+                <p class="step-desc">Cliquez sur <strong>Connexion</strong> en haut à droite et saisissez vos identifiants chercheur.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Accéder au tableau de bord</div>
+                <p class="step-desc">Dans le menu latéral, cliquez sur <strong>Tableau de bord chercheur</strong>.</p>
+              </div>
+            </div>
+          </div>
+          <img class="doc-screenshot doc-screenshot-compact" src="img/chercheur_btn_recherche.png" alt="Capture d'écran — Menu latéral chercheur">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="r-heatmap">
+          <div class="section-header">
+            <div class="section-num">2</div>
+            <h2 class="section-title">Heatmap des professionnels</h2>
+          </div>
+          <p>La heatmap visualise la répartition géographique des professionnels de santé sur le territoire du Pays Basque.</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon" style="color:var(--crimson)"><i class="fas fa-circle"></i></span><div class="fi-text"><strong>Zones rouges</strong>Forte densité de professionnels de santé.</div></div>
+            <div class="feature-item"><span class="fi-icon" style="color:#2e7d32"><i class="fas fa-circle"></i></span><div class="fi-text"><strong>Zones vertes</strong>Faible densité — zones potentiellement sous-dotées.</div></div>
+          </div>
+          <p>Naviguez et zoomez sur la carte pour identifier rapidement les zones sous-dotées ou surchargées.</p>
+          <img class="doc-screenshot" src="img/chercheur_page_heatmap.png" alt="Capture d'écran — Heatmap géographique">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="r-graphs">
+          <div class="section-header">
+            <div class="section-num">3</div>
+            <h2 class="section-title">Utilisateurs inscrits par mois</h2>
+          </div>
+          <p>Deux graphiques permettent de suivre l'évolution des inscriptions sur 12 mois :</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-stethoscope"></i></span><div class="fi-text"><strong>Professionnels de santé</strong>Évolution mensuelle de l'offre médicale.</div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-people-group"></i></span><div class="fi-text"><strong>Patients</strong>Évolution mensuelle de la demande.</div></div>
+          </div>
+          <img class="doc-screenshot" src="img/chercheur_graphique_inscription.png" alt="Capture d'écran — Graphiques inscrits par mois">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="r-patho">
+          <div class="section-header">
+            <div class="section-num">4</div>
+            <h2 class="section-title">Top 10 pathologies</h2>
+          </div>
+          <p>Ce graphique met en évidence les 10 pathologies les plus fréquentes parmi les utilisateurs, permettant d'identifier les problématiques dominantes et de prioriser certaines actions ou études.</p>
+          <ul class="security-list">
+            <li>Pré-diabète</li>
+            <li>Hypertension</li>
+            <li>Obésité</li>
+            <li>Asthme</li>
+            <li>BPCO</li>
+          </ul>
+          <img class="doc-screenshot" src="img/chercheur_graphique_top_patho.png" alt="Capture d'écran — Graphique top pathologies">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="r-export">
+          <div class="section-header">
+            <div class="section-num">5</div>
+            <h2 class="section-title">Export des données</h2>
+          </div>
+          <p>Exportez les données au format <strong>CSV</strong> pour les exploiter dans des outils externes (Excel, Power BI…).</p>
+          <div class="export-cards">
+            <div class="export-card">
+              <div class="ec-icon"><i class="fas fa-calendar"></i></div>
+              <div class="ec-label">Événements</div>
+              <div class="ec-desc">Liste de tous les événements enregistrés.</div>
+              <div class="ec-badge">CSV</div>
+            </div>
+            <div class="export-card">
+              <div class="ec-icon"><i class="fas fa-hospital"></i></div>
+              <div class="ec-label">Établissements</div>
+              <div class="ec-desc">Données relatives aux établissements de santé.</div>
+              <div class="ec-badge">CSV</div>
+            </div>
+            <div class="export-card">
+              <div class="ec-icon"><i class="fas fa-stethoscope"></i></div>
+              <div class="ec-label">Professionnels</div>
+              <div class="ec-desc">Informations sur les professionnels de santé.</div>
+              <div class="ec-badge">CSV</div>
+            </div>
+          </div>
+          <img class="doc-screenshot" src="img/chercheur_export.png" alt="Capture d'écran — Boutons d'export CSV">
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ ADMIN AUTH ══════════════════════════════ -->
+    <div class="page" id="page-admin-auth">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Administrateur <span>/</span> Authentification
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag crimson"><i class="fas fa-shield"></i> Administrateur</div>
+          <h1>Authentification administrateur</h1>
+          <p>Accès au compte administrateur et connexion à l'interface de gestion.</p>
+        </div>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num crimson">1</div>
+            <h2 class="section-title">Création de compte</h2>
+          </div>
+          <div class="callout warning">
+            <span class="callout-icon"><i class="fas fa-lock"></i></span>
+            <div class="callout-body">
+              <div class="callout-title">Important</div>
+              La création de compte administrateur n'est <strong>pas possible depuis l'interface du site</strong>. Le compte est directement créé lors de l'initialisation du projet via un outil automatique appelé <strong>Seeder</strong>.
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num crimson">2</div>
+            <h2 class="section-title">Connexion</h2>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Accéder à la page de connexion</div>
+                <p class="step-desc">Cliquez sur le bouton <strong>Connexion</strong> en haut à droite de la page.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Saisir vos identifiants</div>
+                <p class="step-desc">Entrez les identifiants administrateur qui vous ont été communiqués.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Accéder au panneau admin</div>
+                <p class="step-desc">Une fois connecté, vous serez redirigé vers la page de <strong>gestion des utilisateurs</strong>. Le bouton Connexion disparaîtra.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ ADMIN USERS ══════════════════════════════ -->
+    <div class="page" id="page-admin-users">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Administrateur <span>/</span> Gestion utilisateurs
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag crimson"><i class="fas fa-shield"></i> Administrateur</div>
+          <h1>Gestion des utilisateurs</h1>
+          <p>Visualisez, triez, validez et modérez les comptes utilisateurs de la plateforme.</p>
+        </div>
+
+        <div class="toc">
+          <div class="toc-title">Sur cette page</div>
+          <ol>
+            <li><a href="#au-view">Changer de vue</a></li>
+            <li><a href="#au-sort">Trier les utilisateurs</a></li>
+            <li><a href="#au-see">Voir un profil</a></li>
+            <li><a href="#au-validate">Valider un professionnel</a></li>
+            <li><a href="#au-block">Bloquer un utilisateur</a></li>
+          </ol>
+        </div>
+
+        <div class="doc-section" id="au-view">
+          <div class="section-header">
+            <div class="section-num crimson">1</div>
+            <h2 class="section-title">Changer de vue</h2>
+          </div>
+          <p>La liste des utilisateurs peut s'afficher de deux façons, au choix :</p>
+          <div class="option-tabs">
+            <div class="option-tab"><i class="fas fa-clipboard"></i> Tableau</div>
+            <div class="option-tab"><i class="fas fa-folder"></i> Cartes</div>
+          </div>
+          <p>Pour basculer entre les deux affichages, utilisez le bouton de changement de vue en haut de la liste.</p>
+          <img class="doc-screenshot doc-screenshot-compact" src="img/admin_switch_vue.png" alt="Capture d'écran — Bouton de changement de vue">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="au-sort">
+          <div class="section-header">
+            <div class="section-num crimson">2</div>
+            <h2 class="section-title">Trier les utilisateurs</h2>
+          </div>
+          <p>Filtrez la liste par <strong>rôle</strong> à l'aide du menu déroulant :</p>
+          <div class="feature-grid">
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-user"></i></span><div class="fi-text"><strong>Patient</strong></div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-stethoscope"></i></span><div class="fi-text"><strong>Professionnel de santé</strong></div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-flask"></i></span><div class="fi-text"><strong>Chercheur</strong></div></div>
+            <div class="feature-item"><span class="fi-icon"><i class="fas fa-shield"></i></span><div class="fi-text"><strong>Administrateur</strong></div></div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="au-see">
+          <div class="section-header">
+            <div class="section-num crimson">3</div>
+            <h2 class="section-title">Voir un profil</h2>
+          </div>
+          <p>Cliquez sur le bouton <strong>Voir le profil</strong> d'un utilisateur. Son emplacement varie selon la vue active :</p>
+          <div class="option-tabs">
+            <div class="option-tab"><i class="fas fa-clipboard"></i> Vue Tableau — en fin de ligne</div>
+            <div class="option-tab"><i class="fas fa-folder"></i> Vue Cartes — sur la carte</div>
+          </div>
+          <img class="doc-screenshot doc-screenshot-compact" src="img/admin_btn_voir_profil.png" alt="Capture d'écran — Bouton voir le profil">
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="au-validate">
+          <div class="section-header">
+            <div class="section-num crimson">4</div>
+            <h2 class="section-title">Validation d'un professionnel de santé</h2>
+          </div>
+          <p>La validation peut se faire depuis trois endroits différents :</p>
+          <div class="option-tabs">
+            <div class="option-tab"><i class="fas fa-clipboard"></i> Liste utilisateurs</div>
+            <div class="option-tab"><i class="fas fa-stethoscope"></i> Liste professionnels</div>
+            <div class="option-tab"><i class="fas fa-user"></i> Page du professionnel</div>
+          </div>
+
+          <h3 class="subsection-title"><i class="fas fa-check"></i> Accepter</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body"><div class="step-title">Cliquer sur le bouton d'acceptation</div><p class="step-desc">Une fenêtre de confirmation de réussite s'ouvre automatiquement.</p></div>
+            </div>
+          </div>
+          <img class="doc-screenshot doc-screenshot-compact" src="img/admin_btn_accept.png" alt="Capture d'écran — Bouton accepter">
+
+          <h3 class="subsection-title"><i class="fas fa-xmark"></i> Refuser</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-body"><div class="step-title">Cliquer sur le bouton de refus</div><p class="step-desc">Une fenêtre de confirmation s'ouvre.</p></div>
+            </div>
+            <img class="doc-screenshot doc-screenshot-compact" src="img/admin_btn_decline.png" alt="Capture d'écran — Bouton refuser">
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-body"><div class="step-title">Confirmer ou annuler</div><p class="step-desc">Cliquez <strong>Refuser</strong> pour confirmer, ou <strong>Annuler</strong> pour revenir en arrière.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="doc-section" id="au-block">
+          <div class="section-header">
+            <div class="section-num crimson">5</div>
+            <h2 class="section-title">Bloquer un utilisateur</h2>
+          </div>
+          <p>Si un utilisateur adopte un comportement inadéquat, vous pouvez le bloquer. Le blocage empêche la réutilisation de l'adresse e-mail pour créer un nouveau compte.</p>
+
+          <h3 class="subsection-title"><i class="fas fa-ban"></i> Bloquer</h3>
+          <p>Cliquez sur le bouton <strong>Bloquer</strong> sur la fiche de l'utilisateur. Une fenêtre de confirmation de réussite s'affiche.</p>
+          
+          <img class="doc-screenshot doc-screenshot-compact" src="img/admin_btn_block.png" alt="Capture d'écran — Bouton refuser">
+
+          <h3 class="subsection-title"><i class="fas fa-check"></i> Débloquer</h3>
+          <p>Si vous vous êtes trompé, cliquez sur le bouton <strong>Débloquer</strong>. Une fenêtre de confirmation s'affiche.</p>
+
+          <img class="doc-screenshot doc-screenshot-compact" src="img/admin_btn_unblock.png" alt="Capture d'écran — Bouton débloquer">
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════ ADMIN EVENTS ══════════════════════════════ -->
+    <div class="page" id="page-admin-events">
+      <div class="content-wrap">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Accueil</a><span>/</span> Administrateur <span>/</span> Export des données
+        </div>
+        <div class="page-hero">
+          <div class="hero-tag crimson"><i class="fas fa-shield"></i> Administrateur</div>
+          <h1>Gestion de l'export des données</h1>
+          <p>Exportez les données de la plateforme avant un changement d'environnement ou un nouveau déploiement, afin de pouvoir réimporter les données déjà créées.</p>
+        </div>
+
+        <div class="callout info">
+          <span class="callout-icon"><i class="fas fa-info-circle"></i></span>
+          <div class="callout-body">Ce menu sert à créer un export de sauvegarde avant migration (changement de serveur, changement de fournisseur, ou redéploiement de l'application).</div>
+        </div>
+
+        <div class="doc-section">
+          <div class="section-header">
+            <div class="section-num crimson">1</div>
+            <h2 class="section-title">Exporter les données avant déploiement</h2>
+          </div>
+          <p>En haut de la page <strong>d'administration</strong>, cliquez sur le bouton d'export pour télécharger un fichier contenant les données existantes.</p>
+          <p>Conservez ce fichier pour le prochain environnement, puis réinjectez-le après le déploiement pour restaurer les données déjà créées.</p>
+          <div class="callout tip">
+            <span class="callout-icon"><i class="fas fa-lightbulb"></i></span>
+            <div class="callout-body">Bon réflexe: réalisez l'export juste avant l'opération technique pour capturer les données les plus à jour.</div>
+          </div>
+          <img class="doc-screenshot" src="img/admin_export_donnees.png" alt="Capture d'écran — Zone et bouton d'export des données">
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+  function extractPageId(pageElement) {
+    return pageElement.id.replace('page-', '');
+  }
+
+  function getNavLabelById(id) {
+    const navItem = Array.from(document.querySelectorAll('.nav-item')).find(n => {
+      const onclick = n.getAttribute('onclick') || '';
+      return onclick.includes("'" + id + "'");
+    });
+
+    if (!navItem) return id;
+    return navItem.textContent.trim().replace(/\s+/g, ' ');
+  }
+
+  function updateBottomPageNavigation(activeId) {
+    const pageIds = Array.from(document.querySelectorAll('.page')).map(extractPageId);
+
+    pageIds.forEach((id, index) => {
+      const page = document.getElementById('page-' + id);
+      if (!page) return;
+
+      const nav = page.querySelector('.page-nav');
+      if (!nav) return;
+
+      const prevBtn = nav.querySelector('.page-nav-prev');
+      const nextBtn = nav.querySelector('.page-nav-next');
+
+      const prevId = index > 0 ? pageIds[index - 1] : null;
+      const nextId = index < pageIds.length - 1 ? pageIds[index + 1] : null;
+
+      prevBtn.disabled = !prevId;
+      prevBtn.title = prevId ? 'Aller à la page précédente: ' + getNavLabelById(prevId) : 'Aucune page précédente';
+      prevBtn.onclick = prevId ? () => showPage(prevId) : null;
+
+      nextBtn.disabled = !nextId;
+      nextBtn.title = nextId ? 'Aller à la page suivante: ' + getNavLabelById(nextId) : 'Aucune page suivante';
+      nextBtn.onclick = nextId ? () => showPage(nextId) : null;
+    });
+
+  }
+
+  function createBottomPageNavigation() {
+    document.querySelectorAll('.page').forEach(page => {
+      const content = page.querySelector('.content-wrap');
+      if (!content || content.querySelector('.page-nav')) return;
+
+      const nav = document.createElement('div');
+      nav.className = 'page-nav';
+      nav.innerHTML = `
+        <button class="page-nav-btn page-nav-prev" type="button">
+          <i class="fas fa-arrow-left"></i> Page précédente
+        </button>
+        <button class="page-nav-btn page-nav-next" type="button">
+          Page suivante <i class="fas fa-arrow-right"></i>
+        </button>
+      `;
+
+      content.appendChild(nav);
+    });
+
+    const activePage = document.querySelector('.page.active');
+    updateBottomPageNavigation(activePage ? extractPageId(activePage) : 'home');
+  }
+
+  // PAGE NAVIGATION
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+    const page = document.getElementById('page-' + id);
+    if (page) { page.classList.add('active'); window.scrollTo(0,0); }
+
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) {
+        n.classList.add('active');
+      }
+    });
+
+    updateBottomPageNavigation(id);
+
+    // close sidebar on mobile
+    if (window.innerWidth <= 768) closeSidebar();
+  }
+
+  // SIDEBAR TOGGLE
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  // SCROLL TO TOP
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scrollTop');
+    btn.classList.toggle('visible', window.scrollY > 300);
+  });
+
+  createBottomPageNavigation();
+</script>
+</body>
+</html>
